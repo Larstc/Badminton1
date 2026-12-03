@@ -16,7 +16,7 @@ CSS = """
 --gold:#b8860b;--gold-bg:#fbf3dc;--silver:#6e7681;--silver-bg:#eef0f2;--bronze:#a0522d;--bronze-bg:#f8e9df;--accent:#0b5cad}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29c;--line:#2e2e2b;--card:#1d1d1b;
 --gold:#e7b93e;--gold-bg:#3a3018;--silver:#b8bec6;--silver-bg:#2a2d31;--bronze:#d98c5f;--bronze-bg:#3a271c;--accent:#6fb1f2}}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
 h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:32px 0 8px}
@@ -34,9 +34,62 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:32px 0 8px}
 .b-gold{color:var(--gold);background:var(--gold-bg)}.b-silver{color:var(--silver);background:var(--silver-bg)}
 .b-bronze{color:var(--bronze);background:var(--bronze-bg)}.b-none{color:var(--muted);background:transparent;border:1px solid var(--line)}
 .who{font-weight:600}.what{color:var(--muted);font-size:.9rem}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0 4px}
+.filters label{display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--muted)}
+.filters select{font:inherit;font-size:.95rem;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.fstatus{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:28px;font-size:.85rem;color:var(--muted)}
+.fstatus button{font:inherit;font-size:.85rem;color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer}
+.empty{padding:10px 14px;color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 a{color:var(--accent)}
 @media (max-width:480px){.row{grid-template-columns:1fr}.badge{justify-self:start}}
+"""
+
+
+# Filtre på siden. Uden JavaScript vises alt; med JavaScript kan man filtrere,
+# og tallene øverst regnes om. Valgene gemmes i adressen, så et filtreret link kan deles.
+JS = r"""
+(function(){
+var ORDER={age:["U09","U11","U13","U15","U17","U17/U19","U19"],
+ level:["E","M","X","A","A*","B","C","D"],disc:["S","HS","DS","D","HD","DD","MD"]};
+var PARAM={t:"turnering",age:"aargang",level:"raekke",disc:"disciplin"};
+var rows=[].slice.call(document.querySelectorAll(".row[data-t]"));
+var sels=[].slice.call(document.querySelectorAll("#filters select"));
+if(!rows.length)return;
+function sortVals(key,vals){var o=ORDER[key]||[];return vals.sort(function(a,b){
+ var ia=o.indexOf(a),ib=o.indexOf(b);if(ia<0)ia=99;if(ib<0)ib=99;
+ return ia-ib||a.localeCompare(b,"da");});}
+var q=new URLSearchParams(location.search);
+sels.forEach(function(sel){var key=sel.dataset.key,seen={};
+ rows.forEach(function(r){var v=r.dataset[key];if(v)seen[v]=1;});
+ sel.add(new Option("Alle",""));
+ sortVals(key,Object.keys(seen)).forEach(function(v){sel.add(new Option(v,v));});
+ var want=q.get(PARAM[key]);if(want&&seen[want])sel.value=want;
+ sel.addEventListener("change",apply);});
+document.getElementById("freset").addEventListener("click",function(){
+ sels.forEach(function(s){s.value="";});apply();});
+function apply(){
+ var f={},active=0;sels.forEach(function(s){if(s.value){f[s.dataset.key]=s.value;active++;}});
+ var shown=0,per={gold:0,silver:0,bronze:0},pm={gold:0,silver:0,bronze:0};
+ rows.forEach(function(r){var ok=true;
+  for(var k in f){if(r.dataset[k]!==f[k]){ok=false;break;}}
+  r.hidden=!ok;if(!ok)return;shown++;
+  var m=r.dataset.medal;if(m){per[m]+=+r.dataset.n;pm[m]++;}});
+ for(var m in per){
+  document.querySelector('[data-tally="'+m+'"]').textContent=per[m];
+  document.querySelector('[data-per-medal="'+m+'"]').textContent=pm[m];}
+ [].slice.call(document.querySelectorAll(".list")).forEach(function(l){
+  var any=[].some.call(l.querySelectorAll(".row[data-t]"),function(r){return !r.hidden;});
+  l.querySelector(".empty").hidden=any;});
+ document.getElementById("fcount").textContent=active?("Viser "+shown+" af "+rows.length+" deltagelser"):"";
+ document.getElementById("freset").hidden=!active;
+ var p=new URLSearchParams();for(var k in f)p.set(PARAM[k],f[k]);
+ var qs=p.toString();history.replaceState(null,"",qs?"?"+qs:location.pathname);}
+document.getElementById("filters").hidden=false;
+document.getElementById("fstatus").hidden=false;
+apply();
+})();
 """
 
 
@@ -69,7 +122,10 @@ def _row(e: dict, name_mode: str) -> str:
     placement = "" if medal else f' · {_e(e["placement"])}'
     if medal and e["placement"] != MEDAL_LABEL[medal]:
         placement = f' · {_e(e["placement"].split(", ", 1)[-1])}'
-    return (f'<div class="row">{badge}<div><div class="who">{who if name_mode != "none" else _e(detail)}'
+    attrs = (f' data-t="{_e(e["tournament"])}" data-age="{_e(e["age"])}"'
+             f' data-level="{_e(e["level"])}" data-disc="{_e(e["discipline"])}"'
+             f' data-medal="{_e(medal)}" data-n="{len(e["club_players"])}"')
+    return (f'<div class="row"{attrs}>{badge}<div><div class="who">{who if name_mode != "none" else _e(detail)}'
             f'</div><div class="what">{detail if name_mode != "none" else ""}{placement}</div></div></div>')
 
 
@@ -80,10 +136,9 @@ def render_week(report: dict, name_mode: str, archive: list[str], generated: str
     others = [e for e in report["entries"] if not e["medal"]]
     c = report["medals_per_player"]
     tally = "".join(
-        f'<div class="{k}"><b>{c[k]}</b><span>{MEDAL_LABEL[k].lower()}</span></div>'
+        f'<div class="{k}"><b data-tally="{k}">{c[k]}</b><span>{MEDAL_LABEL[k].lower()}</span></div>'
         for k in ("gold", "silver", "bronze"))
-    medal_html = "".join(_row(e, name_mode) for e in medals) or \
-        '<div class="row"><span></span><div class="what">Ingen medaljer denne weekend.</div></div>'
+    medal_html = "".join(_row(e, name_mode) for e in medals)
     other_html = "".join(_row(e, name_mode) for e in others)
     if is_index:
         arch = "".join(f'<li><a href="uger/{_e(w)}.html">{_e(fmt_weekend(w))}</a></li>'
@@ -99,16 +154,25 @@ def render_week(report: dict, name_mode: str, archive: list[str], generated: str
 <body><main>
 <h1>{club}: ugens resultater</h1>
 <p class="sub">Ungdomsstævner weekenden {wk}</p>
+<div class="filters" id="filters" hidden>
+<label>Turnering<select data-key="t"></select></label>
+<label>Årgang<select data-key="age"></select></label>
+<label>Række<select data-key="level"></select></label>
+<label>Disciplin<select data-key="disc"></select></label>
+</div>
+<div class="fstatus" id="fstatus" hidden><span id="fcount"></span><button type="button" id="freset">Nulstil filtre</button></div>
 <div class="tally">{tally}</div>
 <p class="note">Talt per spiller: en double med to {club}-spillere giver 2 medaljer.
-Talt per medalje: {report["medals_per_medal"]["gold"]} guld, {report["medals_per_medal"]["silver"]} sølv, {report["medals_per_medal"]["bronze"]} bronze.</p>
-<h2>Medaljer</h2><div class="list">{medal_html}</div>
-<h2>Øvrige placeringer</h2><div class="list">{other_html or '<div class="row"><span></span><div class="what">Ingen.</div></div>'}</div>
+Talt per medalje: <span data-per-medal="gold">{report["medals_per_medal"]["gold"]}</span> guld,
+<span data-per-medal="silver">{report["medals_per_medal"]["silver"]}</span> sølv,
+<span data-per-medal="bronze">{report["medals_per_medal"]["bronze"]}</span> bronze.</p>
+<h2>Medaljer</h2><div class="list">{medal_html}<div class="empty"{' hidden' if medals else ''}>Ingen medaljer{'' if medals else ' denne weekend'}.</div></div>
+<h2>Øvrige placeringer</h2><div class="list">{other_html}<div class="empty"{' hidden' if others else ''}>Ingen.</div></div>
 {nav}
 <footer>Data fra badmintonplayer.dk, hentet {_e(generated)}. Medaljeregler v1: finale giver guld og sølv,
 tabende semifinalister bronze (også ved W.O.), én pulje uden slutspil giver top 3.
 Indledende puljesteder tæller ikke. Fejl? Kontrollér på badmintonplayer.dk.</footer>
-</main></body></html>
+</main><script>{JS}</script></body></html>
 """
 
 

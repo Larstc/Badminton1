@@ -201,3 +201,13 @@ def test_preliminary_whole_venue_when_majority_flagged():
 def test_discipline_codes():
     assert parse.discipline_code("Herresingle") == "HS"
     assert parse.discipline_code("Double (M/K)") == "D"
+
+
+def test_site_rows_carry_filter_data():
+    from bpmedal.site import render_week
+    ds = {"weekend": "2026-11-28", "tournaments": [{"tournament_id": 1, "title": "T", "classes": [
+        {"class_id": 1, "name": "U15 A", "age": "U15", "level": "A", "events": [_ev(KO_HTML)]}]}]}
+    rep = club_report(ds, compute_medals(ds), "Højbjerg")
+    page = render_week(rep, "short", ["2026-11-28"], "nu", is_index=True)
+    assert 'data-age="U15" data-level="A" data-disc="HS" data-medal="gold" data-n="1"' in page
+    assert "Anna T." in page and "Anna Test" not in page
