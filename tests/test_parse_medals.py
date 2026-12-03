@@ -240,3 +240,19 @@ def test_week_selector_updates_all_pages(tmp_path):
     old = (tmp_path / "uger" / "2026-11-28.html").read_text()
     assert 'value="2026-11-28.html" selected' in old
     assert 'value="2026-12-05.html"' in old and 'value="2026-11-21.html"' in old
+
+
+def test_post_line_like_club_post():
+    from bpmedal.site import post_line, render_week
+    base = {"class": "U13 M", "discipline": "MD", "medal": "silver",
+            "club_players": [{"name": "Ester Lind Eks"}], "partners": [
+                {"name": "Ditlev Prøve", "club": "Kolding BK"}]}
+    assert post_line(base) == "U13M MD 🥈 Ester med makker Ditlev fra Kolding BK"
+    both = {**base, "discipline": "DD", "partners": [],
+            "club_players": [{"name": "Ester Eks"}, {"name": "Mathilde Test"}]}
+    assert post_line(both) == "U13M DD 🥈 Ester og Mathilde"
+    ds = {"weekend": "2026-11-28", "tournaments": [{"tournament_id": 1, "title": "T", "classes": [
+        {"class_id": 1, "name": "U15 A", "age": "U15", "level": "A", "events": [_ev(KO_HTML)]}]}]}
+    rep = club_report(ds, compute_medals(ds), "Højbjerg")
+    assert 'data-line="U15A HS 🥇 Anna"' in render_week(rep, "short", ["2026-11-28"], "nu", True)
+    assert "Tekst til opslag" not in render_week(rep, "none", ["2026-11-28"], "nu", True)
