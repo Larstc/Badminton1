@@ -201,3 +201,29 @@ def test_preliminary_whole_venue_when_majority_flagged():
 def test_discipline_codes():
     assert parse.discipline_code("Herresingle") == "HS"
     assert parse.discipline_code("Double (M/K)") == "D"
+
+
+def test_site_rows_carry_filter_data():
+    from bpmedal.site import render_week
+    ds = {"weekend": "2026-11-28", "tournaments": [{"tournament_id": 1, "title": "T", "classes": [
+        {"class_id": 1, "name": "U15 A", "age": "U15", "level": "A", "events": [_ev(KO_HTML)]}]}]}
+    rep = club_report(ds, compute_medals(ds), "Højbjerg")
+    page = render_week(rep, "short", ["2026-11-28"], "nu", is_index=True)
+    assert 'data-age="U15" data-level="A" data-disc="HS" data-medal="gold" data-n="1"' in page
+    assert "Anna T." in page and "Anna Test" not in page
+
+
+def test_week_selector_updates_all_pages(tmp_path):
+    from bpmedal.site import write_site
+    ds = {"weekend": "2026-11-28", "tournaments": [{"tournament_id": 1, "title": "T", "classes": [
+        {"class_id": 1, "name": "U15 A", "age": "U15", "level": "A", "events": [_ev(KO_HTML)]}]}]}
+    res = compute_medals(ds)
+    for w in ("2026-11-28", "2026-12-05", "2026-11-21"):   # sidste er en ældre weekend hentet senere
+        rep = club_report({**ds, "weekend": w}, res, "Højbjerg")
+        write_site(tmp_path, rep, "short", "nu")
+    idx = (tmp_path / "index.html").read_text()
+    assert 'value="uger/2026-12-05.html" selected>Uge 49' in idx
+    assert idx.index("2026-12-05") < idx.index("2026-11-28") < idx.index("2026-11-21")
+    old = (tmp_path / "uger" / "2026-11-28.html").read_text()
+    assert 'value="2026-11-28.html" selected' in old
+    assert 'value="2026-12-05.html"' in old and 'value="2026-11-21.html"' in old
