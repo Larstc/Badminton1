@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 from .client import Client
 from .fetch import fetch_weekend, last_weekend
-from .medals import club_table, compute_medals
+from .medals import RULESET, club_table, compute_medals
 from .report import club_report
 from .site import write_site
 
@@ -105,7 +105,7 @@ def main(argv=None) -> int:
     pub = args.site / "data"
     pub.mkdir(parents=True, exist_ok=True)
     (pub / f"klubber-{saturday.isoformat()}.json").write_text(json.dumps({
-        "weekend": saturday.isoformat(), "ruleset": "v1",
+        "weekend": saturday.isoformat(), "ruleset": RULESET,
         "clubs": club_table(result["medals"]),
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 

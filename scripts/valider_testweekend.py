@@ -14,11 +14,12 @@ from bpmedal.medals import club_table, compute_medals, event_medals  # noqa: E40
 from bpmedal.report import club_report  # noqa: E402
 from datetime import date  # noqa: E402
 
-FACIT_HOJBJERG = {"gold": 11, "silver": 17, "bronze": 7}
-# Facit fra projektdokumentet, justeret 3. dec. 2026: Drive har 24 S / 13 B, fordi en
-# finale tabt på W.O. giver sølv (dokumentets optælling gav bronze).
-FACIT_TOP5 = [("Solrød Strand", 23, 23, 9), ("Gentofte", 21, 18, 21), ("Drive", 20, 24, 13),
-              ("Hvidovre", 19, 6, 13), ("Gladsaxe Søborg", 18, 11, 21)]
+FACIT_HOJBJERG = {"gold": 11, "silver": 16, "bronze": 7}  # v2; dokumentets v1-facit var 11/17/7
+# Facit for regler v2 (3. dec. 2026). Dokumentets v1-tal (Solrød 23/23/9, Gentofte 21/18/21,
+# Drive 20/23/14, Hvidovre 19/6/13, Gladsaxe Søborg 18/11/21) talte placeringsfinaler med.
+# v2-tallene er beregnet af scriptet; reglen er kontrolleret mod puljestillinger (KMU, Brabrand).
+FACIT_TOP5 = [("Solrød Strand", 23, 23, 9), ("Gentofte", 21, 18, 21), ("Drive", 18, 23, 8),
+              ("Hvidovre", 18, 6, 13), ("Gladsaxe Søborg", 17, 8, 19)]
 
 client = Client(Path("cache/raw"), delay=0, offline=True)
 ds = fetch_weekend(client, date(2026, 11, 28), club_hint="Højbjerg")
@@ -52,13 +53,12 @@ for t in ds["tournaments"]:
             fmt, medals, _ = event_medals(ev)
             fmts[fmt] += 1
             with_medals += bool(medals)
-# Dokumentet havde 16 stævner, 406 discipliner og 1.783 medaljer uden Introturnering
-# Grindsted (3 discipliner, 16 medaljer). Introstævner tæller med (Lars, 3. dec. 2026).
-check("Medaljer per spiller i alt", len(res["medals"]), 1783 + 16)
+# Introstævner tæller med (Lars, 3. dec. 2026). v2 fjerner 85 medaljer fra placeringsfinaler.
+check("Medaljer per spiller i alt", len(res["medals"]), 1714)
 check("Discipliner med medaljer", with_medals, 406 + 3)
 print("Info:")
 print(f"  ungdomsstævner med rækker: {sum(1 for t in ds['tournaments'] if t['classes'])}")
-print(f"  klubber med medaljer: {len(table)} (facit 199)")
+print(f"  klubber med medaljer: {len(table)} (v1: 199)")
 print(f"  flere puljer uden finale: {fmts['multi_pool']} (facit 36)")
 print(f"  finale uden semifinaler: {fmts['final_only']} (facit 132)")
 print(f"  fjernet fra indledende steder: {sum(p['medals_removed'] for p in res['prelim'])} medaljer "

@@ -1,7 +1,7 @@
 # Badminton medaljeoversigt
 
 Henter weekendens ungdomsresultater (U09–U19) fra badmintonplayer.dk, beregner
-medaljer efter medaljeregler v1 og bygger en statisk side med ugens
+medaljer efter medaljeregler v2 og bygger en statisk side med ugens
 Højbjerg-resultater: medaljer først, derefter øvrige placeringer.
 
 Siden ligger i `docs/` og publiceres med GitHub Pages. Et GitHub Actions-job
@@ -39,14 +39,14 @@ Repoet er offentligt. Derfor:
   Skift først til `full`, når Højbjerg har sagt ja.
 * Siden har `noindex`, så søgemaskiner bliver bedt om ikke at indeksere den.
 
-## Medaljeregler v1
+## Medaljeregler v2
 
 | Situation | Regel |
 | --- | --- |
 | Finale og semifinaler | Guld, sølv, begge tabende semifinalister bronze (også ved W.O./afbud) |
 | Finale tabt på W.O./afbud | Sølv |
 | Finale uden semifinaler | Guld og sølv, ingen bronze |
-| Flere finaler i samme disciplin | Hver finale giver sit eget sæt |
+| Flere finaler i samme disciplin | Placeringsspil: puljevinderne spiller første spilletræ, 2'erne det næste osv. Kun første træ giver medaljer |
 | Kun én pulje, intet slutspil | Top 3 efter den officielle puljestilling (bronze kun ved mindst 3) |
 | Flere puljer uden finale | Ingen medaljer |
 | Indledende puljesteder | Tæller ikke |
@@ -58,6 +58,12 @@ halvdelen af et stævnes events indledende, regnes hele stævnet som puljested.
 
 Alle ungdomsstævner tæller, også introstævner (fx Introturnering Grindsted).
 Det og reglen om W.O. i finalen er bekræftet af Lars 3. dec. 2026.
+
+**v1 → v2 (3. dec. 2026):** v1 gav medaljer for hver finale. Puljestillingerne for
+KMU U11 B HS og Brabrand (21. nov.) viser, at de ekstra finaler er placeringskampe
+mellem puljernes 2'ere, 3'ere osv. Et puljested kræver nu, at over halvdelen af
+stævnets discipliner overlapper et finalestævne. Et enkelt overlap var ikke nok,
+fordi spillere kan spille to stævner samme weekend.
 
 Medaljer tælles per spiller. En double fra samme klub giver klubben 2 medaljer.
 

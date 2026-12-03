@@ -181,8 +181,9 @@ Talt per medalje: <span data-per-medal="gold">{report["medals_per_medal"]["gold"
 <span data-per-medal="bronze">{report["medals_per_medal"]["bronze"]}</span> bronze.</p>
 <h2>Medaljer</h2><div class="list">{medal_html}<div class="empty"{' hidden' if medals else ''}>Ingen medaljer{'' if medals else ' denne weekend'}.</div></div>
 <h2>Øvrige placeringer</h2><div class="list">{other_html}<div class="empty"{' hidden' if others else ''}>Ingen.</div></div>
-<footer>Data fra badmintonplayer.dk, hentet {_e(generated)}. Medaljeregler v1: finale giver guld og sølv,
+<footer>Data fra badmintonplayer.dk, hentet {_e(generated)}. Medaljeregler v2: finale giver guld og sølv,
 tabende semifinalister bronze (også ved W.O.), én pulje uden slutspil giver top 3.
+Har en række flere finaler, giver kun puljevindernes spilletræ medaljer.
 Indledende puljesteder tæller ikke. Fejl? Kontrollér på badmintonplayer.dk.</footer>
 </main><script>{JS}</script></body></html>
 """
