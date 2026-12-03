@@ -1,0 +1,69 @@
+name: Ugentlig Højbjerg-opgørelse
+
+on:
+  schedule:
+    # Mandag kl. 02:30 UTC (03:30 dansk vintertid, 04:30 sommertid)
+    - cron: "30 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      weekend:
+        description: "Lørdag i weekenden (YYYY-MM-DD). Tom = seneste weekend."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ugentlig
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BP_CLUB: "Højbjerg"
+      # Navnevisning: short = "Fornavn E.", full = fulde navne, none = ingen navne.
+      # Skift først til full, når Højbjerg har sagt ja.
+      BP_NAME_MODE: "short"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Test
+        run: python -m pytest -q
+
+      - name: Hent og byg side
+        id: build
+        run: |
+          set +e
+          python -m bpmedal ${{ inputs.weekend && format('--weekend {0}', inputs.weekend) || '' }}
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 0 = ok, 2 = enkelte kald fejlede (siden bygges alligevel), andet = stop
+          if [ "$code" != "0" ] && [ "$code" != "2" ]; then exit "$code"; fi
+
+      - name: Commit side
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898208+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "Ingen ændringer"
+          else
+            git commit -m "Opdatér Højbjerg-resultater ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Markér som fejlet ved delvise fejl
+        if: steps.build.outputs.code == '2'
+        run: |
+          echo "::error::Nogle kald fejlede. Siden er bygget, men kan mangle resultater. Se loggen."
+          exit 1
