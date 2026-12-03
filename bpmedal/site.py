@@ -6,7 +6,9 @@ import re
 from datetime import date
 from pathlib import Path
 
-from .report import display_name
+import re as _re
+
+from .report import AGE_ORDER, DISC_ORDER, LEVEL_ORDER, MEDAL_ORDER, display_name
 
 MONTHS = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august",
           "september", "oktober", "november", "december"]
@@ -44,11 +46,17 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:32px 0 8px}
 .fstatus button{font:inherit;font-size:.85rem;color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer}
 .empty{padding:10px 14px;color:var(--muted);font-size:.9rem}
 @media (max-width:560px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#posttext{width:100%;font:inherit;font-size:.95rem;line-height:1.5;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;resize:vertical}
 footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 a{color:var(--accent)}
 @media (max-width:480px){.row{grid-template-columns:1fr}.badge{justify-self:start}}
 """
 
+
+POST_SECTION = """<h2>Tekst til opslag</h2>
+<p class="note">Kun fornavne. Teksten følger filtrene ovenfor og kan rettes, før du kopierer den.</p>
+<textarea id="posttext" rows="12" spellcheck="false"></textarea>
+<div class="fstatus"><span id="copystatus"></span><button type="button" id="copypost">Kopiér tekst</button></div>"""
 
 # Filtre på siden. Uden JavaScript vises alt; med JavaScript kan man filtrere,
 # og tallene øverst regnes om. Valgene gemmes i adressen, så et filtreret link kan deles.
@@ -87,8 +95,29 @@ function apply(){
   l.querySelector(".empty").hidden=any;});
  document.getElementById("fcount").textContent=active?("Viser "+shown+" af "+rows.length+" deltagelser"):"";
  document.getElementById("freset").hidden=!active;
+ buildPost();
  var p=new URLSearchParams();for(var k in f)p.set(PARAM[k],f[k]);
  var qs=p.toString();history.replaceState(null,"",qs?"?"+qs:location.pathname);}
+function buildPost(){
+ var ta=document.getElementById("posttext");if(!ta)return;
+ var vis=rows.filter(function(r){return !r.hidden&&r.dataset.line;});
+ var byT={},order=[];
+ vis.forEach(function(r){var t=r.dataset.t;if(!byT[t]){byT[t]=[];order.push(t);}byT[t].push(r);});
+ var out=[];
+ order.forEach(function(t){
+  if(order.length>1)out.push(t+":");
+  var last=null;
+  byT[t].sort(function(a,b){return a.dataset.sort.localeCompare(b.dataset.sort);}).forEach(function(r){
+   if(last!==null&&r.dataset.class!==last)out.push("");
+   last=r.dataset.class;out.push(r.dataset.line);});
+  out.push("");});
+ ta.value=out.length?out.join("\n").trim():"Ingen medaljer med de valgte filtre.";}
+var cp=document.getElementById("copypost");
+if(cp)cp.addEventListener("click",function(){
+ var ta=document.getElementById("posttext"),st=document.getElementById("copystatus");
+ function done(){st.textContent="Kopieret";setTimeout(function(){st.textContent="";},2000);}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();document.execCommand("copy");done();});}
+ else{ta.select();document.execCommand("copy");done();}});
 document.getElementById("filters").hidden=false;
 document.getElementById("fstatus").hidden=false;
 apply();
@@ -122,6 +151,32 @@ def _e(s) -> str:
     return html.escape(str(s or ""))
 
 
+MEDAL_EMOJI = {"gold": "🥇", "silver": "🥈", "bronze": "🥉"}
+
+
+def first_name(name: str) -> str:
+    return name.split()[0] if name.split() else name
+
+
+def post_line(e: dict) -> str:
+    """Én linje til klubopslaget, fx 'U13M MD 🥈 Ester med makker Ditlev fra Kolding BK'.
+    Kun fornavne, som i klubbens egne opslag."""
+    cls = e["class"].replace(" ", "")
+    names = " og ".join(first_name(p["name"]) for p in e["club_players"])
+    line = f'{cls} {e["discipline"]} {MEDAL_EMOJI[e["medal"]]} {names}'
+    if e["partners"]:
+        p = e["partners"][0]
+        line += f' med makker {first_name(p["name"])} fra {p["club"]}'
+    return line
+
+
+def post_sort_key(e: dict) -> str:
+    lvl = _re.sub(r"[^A-Z]", "", e["level"] or "")[:1]
+    return "{:02d}{:02d}{:02d}{:02d}".format(
+        AGE_ORDER.get(e["age"] or "", 99), LEVEL_ORDER.get(lvl, 9),
+        DISC_ORDER.get(e["discipline"], 9), MEDAL_ORDER.get(e["medal"], 9))
+
+
 def _row(e: dict, name_mode: str) -> str:
     names = [display_name(p["name"], name_mode) for p in e["club_players"]]
     names = [n for n in names if n]
@@ -142,6 +197,9 @@ def _row(e: dict, name_mode: str) -> str:
     attrs = (f' data-t="{_e(e["tournament"])}" data-age="{_e(e["age"])}"'
              f' data-level="{_e(e["level"])}" data-disc="{_e(e["discipline"])}"'
              f' data-medal="{_e(medal)}" data-n="{len(e["club_players"])}"')
+    if medal and name_mode != "none":
+        attrs += (f' data-line="{_e(post_line(e))}" data-sort="{post_sort_key(e)}"'
+                  f' data-class="{_e(e["class"])}"')
     return (f'<div class="row"{attrs}>{badge}<div><div class="who">{who if name_mode != "none" else _e(detail)}'
             f'</div><div class="what">{detail if name_mode != "none" else ""}{placement}</div></div></div>')
 
@@ -180,6 +238,7 @@ Talt per medalje: <span data-per-medal="gold">{report["medals_per_medal"]["gold"
 <span data-per-medal="silver">{report["medals_per_medal"]["silver"]}</span> sølv,
 <span data-per-medal="bronze">{report["medals_per_medal"]["bronze"]}</span> bronze.</p>
 <h2>Medaljer</h2><div class="list">{medal_html}<div class="empty"{' hidden' if medals else ''}>Ingen medaljer{'' if medals else ' denne weekend'}.</div></div>
+{POST_SECTION if medals and name_mode != "none" else ""}
 <h2>Øvrige placeringer</h2><div class="list">{other_html}<div class="empty"{' hidden' if others else ''}>Ingen.</div></div>
 <footer>Data fra badmintonplayer.dk, hentet {_e(generated)}. Medaljeregler v2: finale giver guld og sølv,
 tabende semifinalister bronze (også ved W.O.), én pulje uden slutspil giver top 3.
