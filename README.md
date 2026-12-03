@@ -44,15 +44,20 @@ Repoet er offentligt. Derfor:
 | Situation | Regel |
 | --- | --- |
 | Finale og semifinaler | Guld, sølv, begge tabende semifinalister bronze (også ved W.O./afbud) |
+| Finale tabt på W.O./afbud | Sølv |
 | Finale uden semifinaler | Guld og sølv, ingen bronze |
 | Flere finaler i samme disciplin | Hver finale giver sit eget sæt |
 | Kun én pulje, intet slutspil | Top 3 efter den officielle puljestilling (bronze kun ved mindst 3) |
 | Flere puljer uden finale | Ingen medaljer |
 | Indledende puljesteder | Tæller ikke |
 
-**Indledende puljesteder** genkendes uden navnematch: et event uden finale er
-indledende, hvis mindst én af dets spillere samme weekend spiller samme række og
-disciplin i en anden turnering, som har en finale.
+**Indledende puljesteder** genkendes uden navnematch: et event uden en spillet
+finale er indledende, hvis mindst én af dets spillere samme weekend spiller samme
+række og disciplin i en anden turnering, som har en spillet finale. Er over
+halvdelen af et stævnes events indledende, regnes hele stævnet som puljested.
+
+Alle ungdomsstævner tæller, også introstævner (fx Introturnering Grindsted).
+Det og reglen om W.O. i finalen er bekræftet af Lars 3. dec. 2026.
 
 Medaljer tælles per spiller. En double fra samme klub giver klubben 2 medaljer.
 
