@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import re
 from datetime import date
 from pathlib import Path
 
@@ -34,6 +35,8 @@ h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:32px 0 8px}
 .b-gold{color:var(--gold);background:var(--gold-bg)}.b-silver{color:var(--silver);background:var(--silver-bg)}
 .b-bronze{color:var(--bronze);background:var(--bronze-bg)}.b-none{color:var(--muted);background:transparent;border:1px solid var(--line)}
 .who{font-weight:600}.what{color:var(--muted);font-size:.9rem}
+.week{display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--muted);margin-top:16px;max-width:420px}
+.week select{font:inherit;font-size:1rem;font-weight:600;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0 4px}
 .filters label{display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--muted)}
 .filters select{font:inherit;font-size:.95rem;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
@@ -101,6 +104,20 @@ def fmt_weekend(saturday: str) -> str:
     return f"{d.day}. {MONTHS[d.month - 1]}–{sun.day}. {MONTHS[sun.month - 1]} {sun.year}"
 
 
+WEEKS_START, WEEKS_END = "<!--uger-->", "<!--/uger-->"
+
+
+def week_options(archive: list[str], current: str, prefix: str) -> str:
+    """<option>-liste over alle weekender, nyeste først, mellem markører, så den
+    kan skrives om i ældre sider, når en ny weekend kommer til."""
+    opts = []
+    for w in archive:
+        wk = date.fromisoformat(w).isocalendar()[1]
+        sel = " selected" if w == current else ""
+        opts.append(f'<option value="{_e(prefix + w)}.html"{sel}>Uge {wk} · {_e(fmt_weekend(w))}</option>')
+    return WEEKS_START + "".join(opts) + WEEKS_END
+
+
 def _e(s) -> str:
     return html.escape(str(s or ""))
 
@@ -140,12 +157,7 @@ def render_week(report: dict, name_mode: str, archive: list[str], generated: str
         for k in ("gold", "silver", "bronze"))
     medal_html = "".join(_row(e, name_mode) for e in medals)
     other_html = "".join(_row(e, name_mode) for e in others)
-    if is_index:
-        arch = "".join(f'<li><a href="uger/{_e(w)}.html">{_e(fmt_weekend(w))}</a></li>'
-                       for w in archive if w != report["weekend"])
-        nav = f'<h2>Tidligere weekender</h2><ul>{arch}</ul>' if arch else ""
-    else:
-        nav = '<p><a href="../index.html">Til nyeste weekend og arkiv</a></p>'
+    weeks = week_options(archive, report["weekend"], "uger/" if is_index else "")
     club = _e(report["club"])
     return f"""<!doctype html>
 <html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -154,6 +166,7 @@ def render_week(report: dict, name_mode: str, archive: list[str], generated: str
 <body><main>
 <h1>{club}: ugens resultater</h1>
 <p class="sub">Ungdomsstævner weekenden {wk}</p>
+<label class="week">Weekend<select id="week" onchange="location.href=this.value+location.search">{weeks}</select></label>
 <div class="filters" id="filters" hidden>
 <label>Turnering<select data-key="t"></select></label>
 <label>Årgang<select data-key="age"></select></label>
@@ -168,7 +181,6 @@ Talt per medalje: <span data-per-medal="gold">{report["medals_per_medal"]["gold"
 <span data-per-medal="bronze">{report["medals_per_medal"]["bronze"]}</span> bronze.</p>
 <h2>Medaljer</h2><div class="list">{medal_html}<div class="empty"{' hidden' if medals else ''}>Ingen medaljer{'' if medals else ' denne weekend'}.</div></div>
 <h2>Øvrige placeringer</h2><div class="list">{other_html}<div class="empty"{' hidden' if others else ''}>Ingen.</div></div>
-{nav}
 <footer>Data fra badmintonplayer.dk, hentet {_e(generated)}. Medaljeregler v1: finale giver guld og sølv,
 tabende semifinalister bronze (også ved W.O.), én pulje uden slutspil giver top 3.
 Indledende puljesteder tæller ikke. Fejl? Kontrollér på badmintonplayer.dk.</footer>
@@ -189,5 +201,29 @@ def write_site(out_dir: Path, report: dict, name_mode: str, generated: str) -> l
         idx = render_week(report, name_mode, archive, generated, is_index=True)
         (out_dir / "index.html").write_text(idx, encoding="utf-8")
         written.append(out_dir / "index.html")
+    # Opdatér ugevælgeren i alle andre sider, så de kender den nye weekend.
+    pages = [(p, "") for p in weeks_dir.glob("*.html")] + [(out_dir / "index.html", "uger/")]
+    for path, prefix in pages:
+        if path in written or not path.exists():
+            continue
+        current = path.stem if prefix == "" else _current_week(path)
+        text = path.read_text(encoding="utf-8")
+        new = _replace_weeks(text, week_options(archive, current, prefix))
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+            written.append(path)
     (out_dir / ".nojekyll").touch()
     return written
+
+
+def _replace_weeks(text: str, options: str) -> str:
+    a, b = text.find(WEEKS_START), text.find(WEEKS_END)
+    if a < 0 or b < 0:
+        return text
+    return text[:a] + options + text[b + len(WEEKS_END):]
+
+
+def _current_week(index_path: Path) -> str:
+    text = index_path.read_text(encoding="utf-8")
+    m = re.search(r'value="uger/(\d{4}-\d{2}-\d{2})\.html" selected', text)
+    return m.group(1) if m else ""
