@@ -1,10 +1,11 @@
-"""Medaljeregler v1 og genkendelse af indledende puljesteder.
+"""Medaljeregler v2 og genkendelse af indledende puljesteder.
 
 Regler (fra projektdokumentet):
 * Udslag med finale og semifinaler: finalevinder guld, finaletaber sølv,
   begge tabende semifinalister bronze (også ved W.O./afbud).
 * Finale uden semifinaler: guld og sølv, ingen bronze.
-* Flere finaler i samme disciplin: hver finale giver sit eget sæt.
+* Flere finaler i samme disciplin er placeringsspil (puljernes 1'ere, 2'ere,
+  3'ere ... i hvert sit spilletræ). Kun det første træ giver medaljer (v2).
 * Kun én pulje uden slutspil: top 3 efter puljestilling (bronze kun ved >= 3).
 * Flere puljer uden finale: ingen medaljer.
 * Indledende puljesteder: tæller ikke (medaljerne afgøres ved finalestævnet).
@@ -14,7 +15,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 
-RULESET = "v1"
+RULESET = "v2"
 MEDALS = ("gold", "silver", "bronze")
 
 
@@ -32,9 +33,9 @@ def norm_class(name: str) -> str:
 
 # ------------------------------------------------- indledende puljesteder
 def find_preliminary_events(dataset: dict) -> set[tuple[int, int]]:
-    """Returnerer {(class_id, event_id)} for events der er indledende runder.
+    """Returnerer {(class_id, event_id)} for events på indledende puljesteder.
 
-    Et event er indledende, hvis det ikke selv har en spillet finale, og mindst
+    Et event ligner en indledende runde, hvis det ikke selv har en spillet finale, og mindst
     én af dets spillere samme weekend spiller samme række og disciplin i en
     anden turnering, som har en spillet finale. Det kræver ingen navnematch på
     stævnet. (Indledende steder kan have en tom "Finale"-pladsholder uden
@@ -62,13 +63,12 @@ def find_preliminary_events(dataset: dict) -> set[tuple[int, int]]:
             if not has_final and players:
                 hit = any(tid2 != tid and has_final2 and players & players2
                           for tid2, _, _, players2, has_final2 in entries)
-            if hit:
-                prelim.add((cid, eid))
             if players:
                 per_tournament[tid].append((cid, eid, hit))
     # Et puljested er en egenskab ved stævnet: er over halvdelen af stævnets
     # events indledende, er hele stævnet det (fx en pulje hvis finale ikke blev
-    # registreret på finalestævnet).
+    # registreret på finalestævnet). Et enkelt overlap alene tæller ikke, for en
+    # spiller kan godt spille to stævner samme weekend (fx Brande og Brabrand 21. nov.).
     for events in per_tournament.values():
         if sum(hit for _, _, hit in events) * 2 > len(events):
             prelim.update((cid, eid) for cid, eid, _ in events)
@@ -77,25 +77,37 @@ def find_preliminary_events(dataset: dict) -> set[tuple[int, int]]:
 
 # --------------------------------------------------------------- medaljer
 def _final_medals(ev: dict) -> tuple[list[tuple[str, list[dict], str]], list[str]]:
-    """Medaljer fra finaler og semifinaler. Returnerer (medaljer, advarsler)."""
+    """Medaljer fra finaler og semifinaler. Returnerer (medaljer, advarsler).
+
+    Har en disciplin flere finaler, er det placeringsspil: puljevinderne spiller
+    det første spilletræ, 2'erne det næste osv. (verificeret mod puljestillinger
+    på KMU og Brabrand, nov. 2026). Kun det første træ, altså den finale der står
+    øverst på siden, giver medaljer. Semifinaler kobles til den finale, deres
+    vindere spiller, så tabere i senere træer ikke får bronze.
+    """
     out, warn = [], []
-    finals = [m for m in ev["matches"] if m["section_kind"] == "final"]
+    finals = sorted((m for m in ev["matches"] if m["section_kind"] == "final"),
+                    key=lambda m: m["raw_index"])
     semis = [m for m in ev["matches"] if m["section_kind"] == "semi"]
     used_semis = set()
-    for f in finals:
+    for n, f in enumerate(finals):
+        medal_tree = n == 0
         if f["winner"] not in (1, 2):
-            warn.append(f"finale uden vinder: {f['result']!r}")
+            if medal_tree:
+                warn.append(f"finale uden vinder: {f['result']!r}")
             continue
         w, l = _side(f, f["winner"]), _side(f, 3 - f["winner"])
-        out.append(("gold", w, "Finale"))
-        out.append(("silver", l, "Finale"))
+        if medal_tree:
+            out.append(("gold", w, "Finale"))
+            out.append(("silver", l, "Finale"))
         finalists = {_ids(w), _ids(l)}
         for i, s in enumerate(semis):
             if s["winner"] not in (1, 2) or i in used_semis:
                 continue
             if _ids(_side(s, s["winner"])) in finalists:
                 used_semis.add(i)
-                out.append(("bronze", _side(s, 3 - s["winner"]), "Semifinale"))
+                if medal_tree:
+                    out.append(("bronze", _side(s, 3 - s["winner"]), "Semifinale"))
     if len(used_semis) != len(semis):
         warn.append(f"{len(semis) - len(used_semis)} semifinale(r) kunne ikke kobles til en finale")
     return out, warn

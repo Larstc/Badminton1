@@ -95,13 +95,17 @@ def _entry(t, c, ev, side, key, medal_by_side, is_prelim, club) -> dict:
                 if _key(row["players"]) == key:
                     pool_info["rank"] = row["rank"]
 
+    tree = _tree_index(ev, key)
     parts = []
     if medal:
         parts.append({"gold": "Guld", "silver": "Sølv", "bronze": "Bronze"}[medal])
+    prefix = f"Placeringsspil (spilletræ {tree + 1}): " if tree else ""
     if ko_lost and not medal:
-        parts.append(f"Tabt i {ko_lost[1].lower()}" + (" (W.O.)" if ko_lost[2] else ""))
+        parts.append(prefix + f"tabt i {ko_lost[1].lower()}" + (" (W.O.)" if ko_lost[2] else ""))
     elif ko_won_final and not medal:
-        parts.append("Vandt finalen")
+        parts.append(prefix + "vandt finalen")
+    if parts and parts[0][0].islower():
+        parts[0] = parts[0][0].upper() + parts[0][1:]
     if pool_info:
         if "rank" in pool_info:
             ptxt = f"nr. {pool_info['rank']} af {pool_info['size']} i pulje {pool_info['group']}"
@@ -125,9 +129,36 @@ def _entry(t, c, ev, side, key, medal_by_side, is_prelim, club) -> dict:
         "medal": medal, "placement": ", ".join(parts), "wins": wins, "losses": losses,
         "prelim": is_prelim,
         "_rank": (MEDAL_ORDER.get(medal, 9),
-                  KO_ORDER.get(ko_lost[0], 5) if ko_lost else (4 if pool_info else 6),
+                  (KO_ORDER.get(ko_lost[0], 5) if ko_lost else (4 if pool_info else 6)) + 10 * tree,
                   pool_info.get("rank", 99) if pool_info else 99),
     }
+
+
+def _tree_index(ev: dict, key: tuple) -> int:
+    """Hvilket spilletræ (0 = medaljetræet) siden spiller i, når der er flere finaler.
+
+    Finalerne står i rækkefølge: puljevindere først, så 2'erne osv. En side hører
+    til træ k, hvis den spiller finale k eller taber en semifinale til en af
+    finale k's spillere. Ukendt eller kun én finale giver 0.
+    """
+    finals = sorted((m for m in ev["matches"] if m["section_kind"] == "final"),
+                    key=lambda m: m["raw_index"])
+    if len(finals) < 2:
+        return 0
+    trees = [{_key(f["side1"]), _key(f["side2"])} for f in finals]
+    for k, members in enumerate(trees):
+        if key in members:
+            return k
+    for m in ev["matches"]:
+        if m["section_kind"] != "semi" or m["winner"] not in (1, 2):
+            continue
+        sides = {_key(m["side1"]), _key(m["side2"])}
+        if key in sides:
+            winner = _key(m["side1"] if m["winner"] == 1 else m["side2"])
+            for k, members in enumerate(trees):
+                if winner in members:
+                    return k
+    return 0
 
 
 def _sort_key(e: dict):

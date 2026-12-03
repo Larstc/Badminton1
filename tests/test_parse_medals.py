@@ -85,7 +85,8 @@ def test_final_without_semis_no_bronze():
     assert sorted(m for m, _, _ in medals) == ["gold", "silver"]
 
 
-def test_two_finals_two_sets():
+def test_several_finals_only_first_tree_gives_medals():
+    """Flere finaler = placeringsspil (puljevindere i første træ, 2'ere i næste ...)."""
     html = ("<table class='matchlist'>" + _head("Finale")
             + _row(1, _p(1, "A", "X", True), _p(2, "B", "Y"), "21/1,21/1")
             + _row(2, _p(5, "E", "X", True), _p(6, "F", "Y"), "21/1,21/1")
@@ -97,7 +98,19 @@ def test_two_finals_two_sets():
             + "</table>")
     _, medals, warn = event_medals(_ev(html))
     assert not warn
-    assert sorted(m for m, _, _ in medals) == ["bronze"] * 4 + ["gold"] * 2 + ["silver"] * 2
+    assert sorted((m, s[0]["name"]) for m, s, _ in medals) == [
+        ("bronze", "C"), ("bronze", "D"), ("gold", "A"), ("silver", "B")]
+
+
+def test_placement_finals_without_semis():
+    html = ("<table class='matchlist'>" + _head("Finale")
+            + _row(1, _p(1, "A", "X", True), _p(2, "B", "Y"), "21/1,21/1")
+            + _row(2, _p(3, "C", "X", True), _p(4, "D", "Y"), "21/1,21/1")
+            + _row(3, _p(5, "Pulje 1 #4", "", False), _p(6, "F", "Y"), "Hovedturnering")
+            + "</table>")
+    fmt, medals, warn = event_medals(_ev(html))
+    assert fmt == "final_only" and not warn
+    assert sorted((m, s[0]["name"]) for m, s, _ in medals) == [("gold", "A"), ("silver", "B")]
 
 
 def _pool_html(n_players):
