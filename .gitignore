@@ -1,0 +1,5 @@
+# Rå svar og kampdata indeholder navne på alle spillere: må ikke i det offentlige repo
+cache/
+__pycache__/
+*.pyc
+.pytest_cache/
