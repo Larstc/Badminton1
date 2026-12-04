@@ -2,7 +2,7 @@
 from datetime import date
 
 from bpmedal import parse
-from bpmedal.fetch import last_weekend, season_id_for
+from bpmedal.fetch import default_week, in_week, season_id_for, week_saturday
 from bpmedal.medals import club_table, compute_medals, event_medals, find_preliminary_events
 from bpmedal.report import club_report, display_name
 
@@ -185,11 +185,27 @@ def test_display_name():
 
 
 def test_dates():
-    assert last_weekend(date(2026, 11, 30)) == date(2026, 11, 28)   # mandag
-    assert last_weekend(date(2026, 12, 3)) == date(2026, 11, 28)    # torsdag
-    assert last_weekend(date(2026, 11, 29)) == date(2026, 11, 21)   # søndag: weekenden er ikke slut
+    # Ugen der indeholder i går
+    assert default_week(date(2026, 11, 30)) == date(2026, 11, 28)   # mandag nat: ugen der lige sluttede
+    assert default_week(date(2026, 11, 29)) == date(2026, 11, 28)   # søndag kl. 17: igangværende uge
+    assert default_week(date(2026, 12, 29)) == date(2027, 1, 2)     # tirsdag: ugen der startede i går
+    assert week_saturday(date(2026, 12, 28)) == date(2027, 1, 2)    # mandag i uge 53
+    assert week_saturday(date(2026, 11, 29)) == date(2026, 11, 28)  # søndag hører til ugen før
+    mon, sun = date(2026, 12, 28), date(2027, 1, 3)
+    assert in_week("2026-12-28", "2026-12-30", mon, sun)            # Rønde man–ons
+    assert not in_week("2026-12-27", "2026-12-27", mon, sun)        # søndagen før
+    assert not in_week("2026-12-27", "2026-12-29", mon, sun)        # tæller i ugen, hvor det starter
+    assert in_week("2027-01-03", "2027-01-04", mon, sun)
+    assert in_week("2026-11-28", "2026-12-02", date(2026, 11, 23), date(2026, 11, 29))  # KBH KM
     assert season_id_for(date(2026, 11, 28)) == 2026
     assert season_id_for(date(2027, 2, 6)) == 2026
+
+
+def test_week_title():
+    from bpmedal.site import week_title
+    assert week_title("2026-11-28") == "Uge 48 · 23.–29. november 2026"
+    assert week_title("2027-01-02") == "Uge 53 · 28. december 2026–3. januar 2027"
+    assert week_title("2026-10-31") == "Uge 44 · 26. oktober–1. november 2026"
 
 
 def test_preliminary_whole_venue_when_majority_flagged():

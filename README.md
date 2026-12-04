@@ -1,21 +1,30 @@
 # Badminton medaljeoversigt
 
-Henter weekendens ungdomsresultater (U09–U19) fra badmintonplayer.dk, beregner
+Henter ugens ungdomsresultater (U09–U19, mandag–søndag) fra badmintonplayer.dk, beregner
 medaljer efter medaljeregler v2 og bygger en statisk side med ugens
 Højbjerg-resultater: medaljer først, derefter øvrige placeringer.
 
 Siden ligger i `docs/` og publiceres med GitHub Pages. Et GitHub Actions-job
 kører hver mandag nat og committer den nye side. Derudover kører det søndag
-kl. 17 dansk tid for den igangværende weekend, så resultaterne kommer samme dag.
+kl. 17 dansk tid for den igangværende uge, så resultaterne kommer samme dag.
 Søndagens side kan mangle kampe, der stadig spilles; mandagens kørsel henter alt
 forfra og overskriver den.
+
+## Uger
+
+En uge er mandag–søndag og har navn efter sin lørdag (`docs/uger/2026-11-28.html`).
+Stævner på hverdage, fx i juleferien, kommer med. Et stævne tæller i ugen, hvor
+det starter (nogle kredsmesterskaber står med en slutdato flere dage efter
+weekenden). Uden `--weekend` hentes ugen, der indeholder i går: mandag nat ugen
+der lige sluttede, søndag og resten af ugen den igangværende. En manuel kørsel
+tirsdag får derfor et stævne med, der startede mandag.
 
 ## Kør lokalt
 
 ```bash
 pip install -r requirements.txt
-python -m bpmedal                        # seneste afsluttede weekend
-python -m bpmedal --weekend 2026-11-28   # bestemt weekend (lørdagens dato)
+python -m bpmedal                        # ugen der indeholder i går
+python -m bpmedal --weekend 2026-11-28   # ugen med denne dato (alle dage virker)
 python -m bpmedal --weekend 2026-11-28 --offline   # genberegn kun fra cache
 python -m pytest -q
 ```

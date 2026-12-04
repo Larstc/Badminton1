@@ -1,8 +1,8 @@
-"""Kommandolinje: hent en weekend, beregn medaljer og byg siden.
+"""Kommandolinje: hent en uge, beregn medaljer og byg siden.
 
 Eksempler:
-    python -m bpmedal                       # seneste afsluttede weekend
-    python -m bpmedal --weekend 2026-11-28  # bestemt weekend (lørdag)
+    python -m bpmedal                       # ugen der indeholder i går (man–søn)
+    python -m bpmedal --weekend 2026-11-28  # ugen med denne dato (alle dage i ugen virker)
     python -m bpmedal --weekend 2026-11-28 --offline   # kun cache, ingen kald
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .client import Client
-from .fetch import fetch_weekend, last_weekend
+from .fetch import default_week, fetch_weekend, week_saturday
 from .medals import RULESET, club_table, compute_medals
 from .report import club_report
 from .site import write_site
@@ -66,7 +66,7 @@ def write_medal_files(result: dict, out: Path) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="bpmedal", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--weekend", help="lørdag i weekenden, YYYY-MM-DD (standard: seneste)")
+    ap.add_argument("--weekend", help="en dato i ugen, YYYY-MM-DD (standard: ugen der indeholder i går)")
     ap.add_argument("--club", default=os.environ.get("BP_CLUB", "Højbjerg"))
     ap.add_argument("--names", choices=["full", "short", "none"],
                     default=os.environ.get("BP_NAME_MODE", "short"),
@@ -85,8 +85,9 @@ def main(argv=None) -> int:
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(message)s")
     tz = ZoneInfo("Europe/Copenhagen")
-    saturday = date.fromisoformat(args.weekend) if args.weekend else last_weekend(datetime.now(tz).date())
-    log.info("Weekend: %s, klub: %s, navne: %s", saturday, args.club, args.names)
+    today = datetime.now(tz).date()
+    saturday = week_saturday(date.fromisoformat(args.weekend)) if args.weekend else default_week(today)
+    log.info("Uge med lørdag %s, klub: %s, navne: %s", saturday, args.club, args.names)
 
     client = Client(args.cache / "raw", delay=0 if args.offline else args.delay,
                     refresh=args.refresh, offline=args.offline)

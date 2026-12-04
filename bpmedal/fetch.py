@@ -1,4 +1,4 @@
-"""Henter alle ungdomsrækker for én weekend og bygger et samlet datasæt."""
+"""Henter alle ungdomsrækker for én uge (mandag–søndag) og bygger et samlet datasæt."""
 from __future__ import annotations
 
 import logging
@@ -15,19 +15,30 @@ def season_id_for(d: date) -> int:
     return d.year if d.month >= 7 else d.year - 1
 
 
-def last_weekend(today: date) -> date:
-    """Lørdagen i seneste afsluttede weekend (mandag -> lørdagen før)."""
-    # weekday(): man=0 … lør=5, søn=6
-    offset = (today.weekday() - 5) % 7
-    sat = today - timedelta(days=offset)
-    if sat == today or today.weekday() == 6:
-        # lørdag/søndag: weekenden er ikke slut, tag den forrige
-        sat -= timedelta(days=7)
-    return sat
+def week_saturday(d: date) -> date:
+    """Lørdagen i ugen (mandag–søndag), som ``d`` ligger i. Ugen navngives efter
+    sin lørdag (fx docs/uger/2026-11-28.html), så gamle sider passer stadig."""
+    return d - timedelta(days=d.weekday()) + timedelta(days=5)
+
+
+def default_week(today: date) -> date:
+    """Ugen der indeholder i går: mandag nat -> ugen der lige er slut, søndag
+    -> den igangværende uge, tirsdag -> ugen der startede i går."""
+    return week_saturday(today - timedelta(days=1))
 
 
 def _fmt(d: date) -> str:
     return d.strftime("%d-%m-%Y")
+
+
+def in_week(date_from: str | None, date_to: str | None, monday: date, sunday: date) -> bool:
+    """Et stævne tæller i ugen, hvor det starter, så det kun tæller én gang.
+
+    Ikke slutdatoen: nogle kredsmesterskaber står med fx 28.11.–2.12., selvom de
+    spilles i weekenden (verificeret 28. nov. 2026).
+    """
+    d = date_from or date_to
+    return d is None or monday.isoformat() <= d <= sunday.isoformat()
 
 
 def fetch_weekend(client: Client, saturday: date, club_hint: str | None = None) -> dict:
@@ -37,12 +48,13 @@ def fetch_weekend(client: Client, saturday: date, club_hint: str | None = None) 
     deltager, så vi kan vise "nr. X i pulje". Puljestillinger hentes altid for
     rækker med kun én pulje og uden slutspil, fordi de giver medaljer.
     """
-    sunday = saturday + timedelta(days=1)
-    plan_html = client.season_plan(season_id_for(saturday), _fmt(saturday), _fmt(sunday))
+    monday, sunday = saturday - timedelta(days=5), saturday + timedelta(days=1)
+    plan_html = client.season_plan(season_id_for(monday), _fmt(monday), _fmt(sunday))
     entries = [e for e in parse.parse_season_plan(plan_html) if parse.plan_has_youth(e)]
     log.info("%d turneringer med ungdomsrækker i sæsonplanen", len(entries))
 
-    dataset = {"weekend": saturday.isoformat(), "tournaments": [], "errors": []}
+    dataset = {"weekend": saturday.isoformat(), "date_from": monday.isoformat(),
+               "date_to": sunday.isoformat(), "tournaments": [], "errors": []}
     for entry in entries:
         try:
             first = client.tournament_results(entry.first_class_id)
@@ -50,8 +62,7 @@ def fetch_weekend(client: Client, saturday: date, club_hint: str | None = None) 
             dataset["errors"].append(f"turnering {entry.tournament_id}: {exc}")
             continue
         info = parse.parse_class_info(first["ClassInfo"], entry.tournament_id)
-        if info.date_from and info.date_to and not (
-                info.date_from <= sunday.isoformat() and info.date_to >= saturday.isoformat()):
+        if not in_week(info.date_from, info.date_to, monday, sunday):
             log.info("Springer over %s (%s–%s)", info.title, info.date_from, info.date_to)
             continue
         t = {

@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       weekend:
-        description: "Lørdag i weekenden (YYYY-MM-DD). Tom = seneste weekend."
+        description: "En dato i ugen (YYYY-MM-DD). Tom = ugen der indeholder i går."
         required: false
         default: ""
 
@@ -49,7 +49,7 @@ jobs:
                 echo "Springer over: $SCHEDULE er ikke kl. 17 dansk tid i dag"
                 run=false
               fi
-              # Søndag: tag den igangværende weekend (gårsdagens lørdag)
+              # Søndag: den igangværende uge (gårsdagens lørdag ligger i den)
               weekend="$(TZ=Europe/Copenhagen date -d yesterday +%F)"
               ;;
           esac
