@@ -272,3 +272,19 @@ def test_post_line_like_club_post():
     rep = club_report(ds, compute_medals(ds), "Højbjerg")
     assert 'data-line="U15A HS 🥇 Anna"' in render_week(rep, "short", ["2026-11-28"], "nu", True)
     assert "Tekst til opslag" not in render_week(rep, "none", ["2026-11-28"], "nu", True)
+
+
+def test_week_without_club_entries_is_skipped(tmp_path):
+    from bpmedal.site import write_site
+    ds = {"weekend": "2026-11-28", "tournaments": [{"tournament_id": 1, "title": "T", "classes": [
+        {"class_id": 1, "name": "U15 A", "age": "U15", "level": "A", "events": [_ev(KO_HTML)]}]}]}
+    write_site(tmp_path, club_report(ds, compute_medals(ds), "Højbjerg"), "short", "28-11-2026 kl. 20:00")
+    before = (tmp_path / "index.html").read_text(encoding="utf-8")
+    empty = {"weekend": "2026-12-05", "tournaments": []}
+    written = write_site(tmp_path, club_report(empty, compute_medals(empty), "Højbjerg"), "short",
+                         "06-12-2026 kl. 17:00")
+    after = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert written == [tmp_path / "index.html"]
+    assert not (tmp_path / "uger" / "2026-12-05.html").exists()
+    assert "Opdateret 06-12-2026 kl. 17:00" in after and "kl. 20:00</time>" not in after
+    assert after.replace("06-12-2026 kl. 17:00", "28-11-2026 kl. 20:00") == before
