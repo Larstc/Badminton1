@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import html
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import re as _re
@@ -127,12 +127,19 @@ apply();
 """
 
 
-def fmt_weekend(saturday: str) -> str:
-    d = date.fromisoformat(saturday)
-    sun = date.fromordinal(d.toordinal() + 1)
-    if d.month == sun.month:
-        return f"{d.day}.–{sun.day}. {MONTHS[d.month - 1]} {d.year}"
-    return f"{d.day}. {MONTHS[d.month - 1]}–{sun.day}. {MONTHS[sun.month - 1]} {sun.year}"
+def fmt_week(saturday: str) -> str:
+    """Ugens datoer mandag–søndag, fx "23.–29. november 2026"."""
+    sat = date.fromisoformat(saturday)
+    mon, sun = sat - timedelta(days=5), sat + timedelta(days=1)
+    if mon.month == sun.month:
+        return f"{mon.day}.–{sun.day}. {MONTHS[mon.month - 1]} {sun.year}"
+    if mon.year == sun.year:
+        return f"{mon.day}. {MONTHS[mon.month - 1]}–{sun.day}. {MONTHS[sun.month - 1]} {sun.year}"
+    return f"{mon.day}. {MONTHS[mon.month - 1]} {mon.year}–{sun.day}. {MONTHS[sun.month - 1]} {sun.year}"
+
+
+def week_title(saturday: str) -> str:
+    return f"Uge {date.fromisoformat(saturday).isocalendar()[1]} · {fmt_week(saturday)}"
 
 
 WEEKS_START, WEEKS_END = "<!--uger-->", "<!--/uger-->"
@@ -143,9 +150,8 @@ def week_options(archive: list[str], current: str, prefix: str) -> str:
     kan skrives om i ældre sider, når en ny weekend kommer til."""
     opts = []
     for w in archive:
-        wk = date.fromisoformat(w).isocalendar()[1]
         sel = " selected" if w == current else ""
-        opts.append(f'<option value="{_e(prefix + w)}.html"{sel}>Uge {wk} · {_e(fmt_weekend(w))}</option>')
+        opts.append(f'<option value="{_e(prefix + w)}.html"{sel}>{_e(week_title(w))}</option>')
     return WEEKS_START + "".join(opts) + WEEKS_END
 
 
@@ -208,7 +214,8 @@ def _row(e: dict, name_mode: str) -> str:
 
 def render_week(report: dict, name_mode: str, archive: list[str], generated: str,
                 is_index: bool) -> str:
-    wk = fmt_weekend(report["weekend"])
+    sat = report["weekend"]
+    wk = f"i uge {date.fromisoformat(sat).isocalendar()[1]}, {fmt_week(sat)}"
     medals = [e for e in report["entries"] if e["medal"]]
     others = [e for e in report["entries"] if not e["medal"]]
     c = report["medals_per_player"]
@@ -225,8 +232,8 @@ def render_week(report: dict, name_mode: str, archive: list[str], generated: str
 <title>{club} ungdomsresultater</title><style>{CSS}</style></head>
 <body><main>
 <div class="top"><h1>{club}: ugens resultater</h1><time class="stamp">Opdateret {_e(generated)}</time></div>
-<p class="sub">Ungdomsstævner weekenden {wk}</p>
-<label class="week">Weekend<select id="week" onchange="location.href=this.value+location.search">{weeks}</select></label>
+<p class="sub">Ungdomsstævner {wk}</p>
+<label class="week">Uge<select id="week" onchange="location.href=this.value+location.search">{weeks}</select></label>
 <div class="filters" id="filters" hidden>
 <label>Turnering<select data-key="t"></select></label>
 <label>Årgang<select data-key="age"></select></label>
@@ -239,7 +246,7 @@ def render_week(report: dict, name_mode: str, archive: list[str], generated: str
 Talt per medalje: <span data-per-medal="gold">{report["medals_per_medal"]["gold"]}</span> guld,
 <span data-per-medal="silver">{report["medals_per_medal"]["silver"]}</span> sølv,
 <span data-per-medal="bronze">{report["medals_per_medal"]["bronze"]}</span> bronze.</p>
-<h2>Medaljer</h2><div class="list">{medal_html}<div class="empty"{' hidden' if medals else ''}>Ingen medaljer{'' if medals else ' denne weekend'}.</div></div>
+<h2>Medaljer</h2><div class="list">{medal_html}<div class="empty"{' hidden' if medals else ''}>Ingen medaljer{'' if medals else ' denne uge'}.</div></div>
 {POST_SECTION if medals and name_mode != "none" else ""}
 <h2>Øvrige placeringer</h2><div class="list">{other_html}<div class="empty"{' hidden' if others else ''}>Ingen.</div></div>
 <footer>Data fra badmintonplayer.dk, hentet {_e(generated)}. Medaljeregler v2: finale giver guld og sølv,
