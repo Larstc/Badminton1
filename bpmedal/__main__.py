@@ -98,7 +98,7 @@ def main(argv=None) -> int:
     write_medal_files(result, data_dir)
 
     report = club_report(dataset, result, args.club)
-    generated = datetime.now(tz).strftime("%d-%m-%Y %H:%M")
+    generated = datetime.now(tz).strftime("%d-%m-%Y kl. %H:%M")
     written = write_site(args.site, report, args.names, generated)
 
     # Klubtal uden navne kan trygt ligge offentligt.
