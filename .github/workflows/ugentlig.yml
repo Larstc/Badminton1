@@ -4,6 +4,11 @@ on:
   schedule:
     # Mandag kl. 02:30 UTC (03:30 dansk vintertid, 04:30 sommertid)
     - cron: "30 2 * * 1"
+    # Søndag kl. 17 dansk tid. Cron kører i UTC, så begge linjer er med:
+    # 15 UTC = 17 sommertid, 16 UTC = 17 vintertid. Jobbet tjekker selv,
+    # hvilken der gælder, så det kun kører én gang (også hvis GitHub er forsinket).
+    - cron: "0 15 * * 0"
+    - cron: "0 16 * * 0"
   workflow_dispatch:
     inputs:
       weekend:
@@ -28,29 +33,64 @@ jobs:
       # Skift først til full, når Højbjerg har sagt ja.
       BP_NAME_MODE: "short"
     steps:
+      - name: Vælg weekend
+        id: plan
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_WEEKEND: ${{ inputs.weekend }}
+        run: |
+          weekend="$INPUT_WEEKEND"
+          run=true
+          case "$SCHEDULE" in
+            "0 15 * * 0"|"0 16 * * 0")
+              # +0200 = sommertid (17 = 15 UTC), +0100 = vintertid (17 = 16 UTC)
+              if [ "$(TZ=Europe/Copenhagen date +%z)" = "+0200" ]; then want="0 15 * * 0"; else want="0 16 * * 0"; fi
+              if [ "$SCHEDULE" != "$want" ]; then
+                echo "Springer over: $SCHEDULE er ikke kl. 17 dansk tid i dag"
+                run=false
+              fi
+              # Søndag: tag den igangværende weekend (gårsdagens lørdag)
+              weekend="$(TZ=Europe/Copenhagen date -d yesterday +%F)"
+              ;;
+          esac
+          if [ -n "$weekend" ] && ! [[ "$weekend" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::Ugyldig weekend: $weekend (brug YYYY-MM-DD)"; exit 1
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "weekend=$weekend" >> "$GITHUB_OUTPUT"
+          echo "Weekend: ${weekend:-seneste afsluttede}"
+
       - uses: actions/checkout@v4
+        if: steps.plan.outputs.run == 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.plan.outputs.run == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install -r requirements.txt
+        if: steps.plan.outputs.run == 'true'
 
       - name: Test
+        if: steps.plan.outputs.run == 'true'
         run: python -m pytest -q
 
       - name: Hent og byg side
+        if: steps.plan.outputs.run == 'true'
         id: build
+        env:
+          WEEKEND: ${{ steps.plan.outputs.weekend }}
         run: |
           set +e
-          python -m bpmedal ${{ inputs.weekend && format('--weekend {0}', inputs.weekend) || '' }}
+          python -m bpmedal ${WEEKEND:+--weekend "$WEEKEND"}
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           # 0 = ok, 2 = enkelte kald fejlede (siden bygges alligevel), andet = stop
           if [ "$code" != "0" ] && [ "$code" != "2" ]; then exit "$code"; fi
 
       - name: Commit side
+        if: steps.plan.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898208+github-actions[bot]@users.noreply.github.com"
@@ -63,7 +103,7 @@ jobs:
           fi
 
       - name: Markér som fejlet ved delvise fejl
-        if: steps.build.outputs.code == '2'
+        if: steps.plan.outputs.run == 'true' && steps.build.outputs.code == '2'
         run: |
           echo "::error::Nogle kald fejlede. Siden er bygget, men kan mangle resultater. Se loggen."
           exit 1

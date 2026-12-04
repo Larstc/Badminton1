@@ -22,7 +22,9 @@ CSS = """
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:32px 0 8px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+.stamp{color:var(--muted);font-size:.8rem;white-space:nowrap}h2{font-size:1.15rem;margin:32px 0 8px}
 .sub{color:var(--muted);margin:0 0 20px}
 .tally{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px}
 .tally div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
@@ -222,7 +224,7 @@ def render_week(report: dict, name_mode: str, archive: list[str], generated: str
 <meta name="robots" content="noindex">
 <title>{club} ungdomsresultater</title><style>{CSS}</style></head>
 <body><main>
-<h1>{club}: ugens resultater</h1>
+<div class="top"><h1>{club}: ugens resultater</h1><time class="stamp">Opdateret {_e(generated)}</time></div>
 <p class="sub">Ungdomsstævner weekenden {wk}</p>
 <label class="week">Weekend<select id="week" onchange="location.href=this.value+location.search">{weeks}</select></label>
 <div class="filters" id="filters" hidden>
