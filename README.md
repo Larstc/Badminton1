@@ -5,7 +5,10 @@ medaljer efter medaljeregler v2 og bygger en statisk side med ugens
 Højbjerg-resultater: medaljer først, derefter øvrige placeringer.
 
 Siden ligger i `docs/` og publiceres med GitHub Pages. Et GitHub Actions-job
-kører hver mandag nat og committer den nye side.
+kører hver mandag nat og committer den nye side. Derudover kører det søndag
+kl. 17 dansk tid for den igangværende weekend, så resultaterne kommer samme dag.
+Søndagens side kan mangle kampe, der stadig spilles; mandagens kørsel henter alt
+forfra og overskriver den.
 
 ## Kør lokalt
 
