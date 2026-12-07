@@ -257,7 +257,28 @@ Indledende puljesteder tæller ikke. Fejl? Kontrollér på badmintonplayer.dk.</
 """
 
 
+STAMP_RE = re.compile(r'(<time class="stamp">Opdateret )[^<]*(</time>)')
+
+
+def touch_stamp(out_dir: Path, generated: str) -> list[Path]:
+    """Opdatér kun tidsstemplet på forsiden (bruges når ugen springes over)."""
+    idx = out_dir / "index.html"
+    if not idx.exists():
+        return []
+    text = idx.read_text(encoding="utf-8")
+    new = STAMP_RE.sub(lambda m: m.group(1) + html.escape(generated) + m.group(2), text, count=1)
+    if new == text:
+        return []
+    idx.write_text(new, encoding="utf-8")
+    return [idx]
+
+
 def write_site(out_dir: Path, report: dict, name_mode: str, generated: str) -> list[Path]:
+    """Skriver ugens side og forsiden. En uge uden deltagelser fra klubben får
+    ingen side; forsiden bliver stående på den seneste uge med resultater, og
+    kun tidsstemplet opdateres."""
+    if not report["entries"]:
+        return touch_stamp(out_dir, generated)
     weeks_dir = out_dir / "uger"
     weeks_dir.mkdir(parents=True, exist_ok=True)
     archive = sorted({p.stem for p in weeks_dir.glob("*.html")} | {report["weekend"]}, reverse=True)

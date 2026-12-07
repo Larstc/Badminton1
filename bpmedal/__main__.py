@@ -101,14 +101,17 @@ def main(argv=None) -> int:
     report = club_report(dataset, result, args.club)
     generated = datetime.now(tz).strftime("%d-%m-%Y kl. %H:%M")
     written = write_site(args.site, report, args.names, generated)
+    if not report["entries"]:
+        log.info("Ingen %s-deltagelser i ugen: ingen ny side, forsiden bliver stående", args.club)
 
     # Klubtal uden navne kan trygt ligge offentligt.
     pub = args.site / "data"
     pub.mkdir(parents=True, exist_ok=True)
-    (pub / f"klubber-{saturday.isoformat()}.json").write_text(json.dumps({
-        "weekend": saturday.isoformat(), "ruleset": RULESET,
-        "clubs": club_table(result["medals"]),
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    if result["medals"]:
+        (pub / f"klubber-{saturday.isoformat()}.json").write_text(json.dumps({
+            "weekend": saturday.isoformat(), "ruleset": RULESET,
+            "clubs": club_table(result["medals"]),
+        }, ensure_ascii=False, indent=1), encoding="utf-8")
 
     c = report["medals_per_player"]
     print(f"{args.club} {saturday}: {c['gold']} G / {c['silver']} S / {c['bronze']} B per spiller "

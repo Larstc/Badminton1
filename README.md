@@ -19,6 +19,11 @@ weekenden). Uden `--weekend` hentes ugen, der indeholder i går: mandag nat ugen
 der lige sluttede, søndag og resten af ugen den igangværende. En manuel kørsel
 tirsdag får derfor et stævne med, der startede mandag.
 
+Har ingen Højbjerg-spillere deltaget i ugen (fx ingen stævner), laves der ingen
+side for den. Forsiden bliver stående på den seneste uge med resultater, og kun
+tidsstemplet "Opdateret …" opdateres. En uge med deltagelser, men uden medaljer,
+vises som normalt.
+
 ## Kør lokalt
 
 ```bash
