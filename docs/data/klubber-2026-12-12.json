@@ -1,0 +1,1161 @@
+{
+ "weekend": "2026-12-12",
+ "ruleset": "v2",
+ "clubs": [
+  {
+   "club": "Hadsund",
+   "gold": 22,
+   "silver": 15,
+   "bronze": 12,
+   "total": 49
+  },
+  {
+   "club": "Ry",
+   "gold": 10,
+   "silver": 10,
+   "bronze": 9,
+   "total": 29
+  },
+  {
+   "club": "Kolding BK",
+   "gold": 10,
+   "silver": 6,
+   "bronze": 7,
+   "total": 23
+  },
+  {
+   "club": "Odense OBK",
+   "gold": 9,
+   "silver": 5,
+   "bronze": 8,
+   "total": 22
+  },
+  {
+   "club": "Højbjerg",
+   "gold": 9,
+   "silver": 5,
+   "bronze": 4,
+   "total": 18
+  },
+  {
+   "club": "Viby J",
+   "gold": 8,
+   "silver": 6,
+   "bronze": 5,
+   "total": 19
+  },
+  {
+   "club": "Valby BC",
+   "gold": 8,
+   "silver": 5,
+   "bronze": 3,
+   "total": 16
+  },
+  {
+   "club": "Dalum Hjallese BK",
+   "gold": 8,
+   "silver": 3,
+   "bronze": 4,
+   "total": 15
+  },
+  {
+   "club": "Badminton Esbjerg",
+   "gold": 7,
+   "silver": 6,
+   "bronze": 0,
+   "total": 13
+  },
+  {
+   "club": "Dragør",
+   "gold": 7,
+   "silver": 4,
+   "bronze": 6,
+   "total": 17
+  },
+  {
+   "club": "Aarhus AB",
+   "gold": 7,
+   "silver": 3,
+   "bronze": 6,
+   "total": 16
+  },
+  {
+   "club": "Værløse",
+   "gold": 7,
+   "silver": 2,
+   "bronze": 2,
+   "total": 11
+  },
+  {
+   "club": "BC37 Amager",
+   "gold": 6,
+   "silver": 5,
+   "bronze": 0,
+   "total": 11
+  },
+  {
+   "club": "Vinding SF",
+   "gold": 6,
+   "silver": 4,
+   "bronze": 0,
+   "total": 10
+  },
+  {
+   "club": "Blans Sundeved",
+   "gold": 6,
+   "silver": 1,
+   "bronze": 0,
+   "total": 7
+  },
+  {
+   "club": "Vejgaard",
+   "gold": 6,
+   "silver": 1,
+   "bronze": 0,
+   "total": 7
+  },
+  {
+   "club": "Drive",
+   "gold": 5,
+   "silver": 4,
+   "bronze": 0,
+   "total": 9
+  },
+  {
+   "club": "Gug",
+   "gold": 5,
+   "silver": 3,
+   "bronze": 0,
+   "total": 8
+  },
+  {
+   "club": "Næsby",
+   "gold": 5,
+   "silver": 1,
+   "bronze": 2,
+   "total": 8
+  },
+  {
+   "club": "Holte",
+   "gold": 5,
+   "silver": 0,
+   "bronze": 3,
+   "total": 8
+  },
+  {
+   "club": "Hillerød",
+   "gold": 4,
+   "silver": 3,
+   "bronze": 5,
+   "total": 12
+  },
+  {
+   "club": "Hjemly Idrætsefterskole",
+   "gold": 4,
+   "silver": 3,
+   "bronze": 5,
+   "total": 12
+  },
+  {
+   "club": "Gentofte",
+   "gold": 4,
+   "silver": 3,
+   "bronze": 1,
+   "total": 8
+  },
+  {
+   "club": "Tirstrup Idrætsefterskole",
+   "gold": 4,
+   "silver": 2,
+   "bronze": 1,
+   "total": 7
+  },
+  {
+   "club": "Øster Hurup",
+   "gold": 4,
+   "silver": 1,
+   "bronze": 0,
+   "total": 5
+  },
+  {
+   "club": "KBK Kbh.",
+   "gold": 4,
+   "silver": 0,
+   "bronze": 7,
+   "total": 11
+  },
+  {
+   "club": "Helsinge",
+   "gold": 4,
+   "silver": 0,
+   "bronze": 0,
+   "total": 4
+  },
+  {
+   "club": "Randers BK",
+   "gold": 3,
+   "silver": 6,
+   "bronze": 1,
+   "total": 10
+  },
+  {
+   "club": "Skovshoved",
+   "gold": 3,
+   "silver": 5,
+   "bronze": 0,
+   "total": 8
+  },
+  {
+   "club": "Haderslev",
+   "gold": 3,
+   "silver": 4,
+   "bronze": 3,
+   "total": 10
+  },
+  {
+   "club": "Sønderup-S. Frem",
+   "gold": 3,
+   "silver": 4,
+   "bronze": 0,
+   "total": 7
+  },
+  {
+   "club": "Strib Idrætsefterskole",
+   "gold": 3,
+   "silver": 3,
+   "bronze": 2,
+   "total": 8
+  },
+  {
+   "club": "Rønde Efterskole",
+   "gold": 3,
+   "silver": 2,
+   "bronze": 4,
+   "total": 9
+  },
+  {
+   "club": "Herning",
+   "gold": 3,
+   "silver": 2,
+   "bronze": 2,
+   "total": 7
+  },
+  {
+   "club": "Jernløse",
+   "gold": 3,
+   "silver": 2,
+   "bronze": 1,
+   "total": 6
+  },
+  {
+   "club": "Rosendal",
+   "gold": 3,
+   "silver": 1,
+   "bronze": 2,
+   "total": 6
+  },
+  {
+   "club": "Skive-Resen",
+   "gold": 3,
+   "silver": 1,
+   "bronze": 1,
+   "total": 5
+  },
+  {
+   "club": "Kerteminde",
+   "gold": 3,
+   "silver": 1,
+   "bronze": 0,
+   "total": 4
+  },
+  {
+   "club": "Svendborg",
+   "gold": 3,
+   "silver": 1,
+   "bronze": 0,
+   "total": 4
+  },
+  {
+   "club": "Rise",
+   "gold": 3,
+   "silver": 0,
+   "bronze": 2,
+   "total": 5
+  },
+  {
+   "club": "Støvring",
+   "gold": 3,
+   "silver": 0,
+   "bronze": 2,
+   "total": 5
+  },
+  {
+   "club": "Vejle",
+   "gold": 3,
+   "silver": 0,
+   "bronze": 2,
+   "total": 5
+  },
+  {
+   "club": "Dybbøl",
+   "gold": 2,
+   "silver": 7,
+   "bronze": 6,
+   "total": 15
+  },
+  {
+   "club": "Badminton Roskilde",
+   "gold": 2,
+   "silver": 5,
+   "bronze": 7,
+   "total": 14
+  },
+  {
+   "club": "Korup",
+   "gold": 2,
+   "silver": 5,
+   "bronze": 2,
+   "total": 9
+  },
+  {
+   "club": "Horsens",
+   "gold": 2,
+   "silver": 4,
+   "bronze": 3,
+   "total": 9
+  },
+  {
+   "club": "KMB2010",
+   "gold": 2,
+   "silver": 4,
+   "bronze": 3,
+   "total": 9
+  },
+  {
+   "club": "Ulkebøl",
+   "gold": 2,
+   "silver": 4,
+   "bronze": 2,
+   "total": 8
+  },
+  {
+   "club": "Solrød Strand",
+   "gold": 2,
+   "silver": 4,
+   "bronze": 1,
+   "total": 7
+  },
+  {
+   "club": "Nr. Broby",
+   "gold": 2,
+   "silver": 3,
+   "bronze": 0,
+   "total": 5
+  },
+  {
+   "club": "Lillerød",
+   "gold": 2,
+   "silver": 2,
+   "bronze": 4,
+   "total": 8
+  },
+  {
+   "club": "Brabrand",
+   "gold": 2,
+   "silver": 2,
+   "bronze": 2,
+   "total": 6
+  },
+  {
+   "club": "",
+   "gold": 2,
+   "silver": 2,
+   "bronze": 0,
+   "total": 4
+  },
+  {
+   "club": "Hørning IF",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 4,
+   "total": 7
+  },
+  {
+   "club": "Hørsholm",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 4,
+   "total": 7
+  },
+  {
+   "club": "Slangerup",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 4,
+   "total": 7
+  },
+  {
+   "club": "Birkerød BK13",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 2,
+   "total": 5
+  },
+  {
+   "club": "Taastrup TIK",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 2,
+   "total": 5
+  },
+  {
+   "club": "Graasten",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 1,
+   "total": 4
+  },
+  {
+   "club": "Mou",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 1,
+   "total": 4
+  },
+  {
+   "club": "Langeskov",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 0,
+   "total": 3
+  },
+  {
+   "club": "Ringe",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 0,
+   "total": 3
+  },
+  {
+   "club": "Sportsefterskolen SINE",
+   "gold": 2,
+   "silver": 1,
+   "bronze": 0,
+   "total": 3
+  },
+  {
+   "club": "FKIF Frederiksberg",
+   "gold": 2,
+   "silver": 0,
+   "bronze": 1,
+   "total": 3
+  },
+  {
+   "club": "Charlottenlund",
+   "gold": 2,
+   "silver": 0,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Hvidovre HB2000",
+   "gold": 2,
+   "silver": 0,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Højby S&G",
+   "gold": 2,
+   "silver": 0,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Rødekro",
+   "gold": 2,
+   "silver": 0,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "St. Restrup",
+   "gold": 2,
+   "silver": 0,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Ølstykke",
+   "gold": 2,
+   "silver": 0,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Tarup-Pårup",
+   "gold": 1,
+   "silver": 11,
+   "bronze": 2,
+   "total": 14
+  },
+  {
+   "club": "Lyngby",
+   "gold": 1,
+   "silver": 5,
+   "bronze": 1,
+   "total": 7
+  },
+  {
+   "club": "Næstved-Herlufsholm",
+   "gold": 1,
+   "silver": 5,
+   "bronze": 0,
+   "total": 6
+  },
+  {
+   "club": "Vojens GI",
+   "gold": 1,
+   "silver": 4,
+   "bronze": 4,
+   "total": 9
+  },
+  {
+   "club": "Silkeborg BK",
+   "gold": 1,
+   "silver": 4,
+   "bronze": 2,
+   "total": 7
+  },
+  {
+   "club": "Greve",
+   "gold": 1,
+   "silver": 4,
+   "bronze": 1,
+   "total": 6
+  },
+  {
+   "club": "Skanderborg Badminton",
+   "gold": 1,
+   "silver": 3,
+   "bronze": 5,
+   "total": 9
+  },
+  {
+   "club": "Aalborg Triton",
+   "gold": 1,
+   "silver": 3,
+   "bronze": 3,
+   "total": 7
+  },
+  {
+   "club": "Sabro",
+   "gold": 1,
+   "silver": 3,
+   "bronze": 2,
+   "total": 6
+  },
+  {
+   "club": "Glamsdalen",
+   "gold": 1,
+   "silver": 3,
+   "bronze": 0,
+   "total": 4
+  },
+  {
+   "club": "Karlslunde",
+   "gold": 1,
+   "silver": 3,
+   "bronze": 0,
+   "total": 4
+  },
+  {
+   "club": "Morud",
+   "gold": 1,
+   "silver": 2,
+   "bronze": 0,
+   "total": 3
+  },
+  {
+   "club": "Holbæk",
+   "gold": 1,
+   "silver": 1,
+   "bronze": 1,
+   "total": 3
+  },
+  {
+   "club": "Augustenborg",
+   "gold": 1,
+   "silver": 1,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Gudum Nissum IF",
+   "gold": 1,
+   "silver": 1,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Hjordkær",
+   "gold": 1,
+   "silver": 1,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Humlebæk",
+   "gold": 1,
+   "silver": 1,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Måløv",
+   "gold": 1,
+   "silver": 1,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Rudersdal",
+   "gold": 1,
+   "silver": 1,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Viborg",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 3,
+   "total": 4
+  },
+  {
+   "club": "Brøruphus Efterskole",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 2,
+   "total": 3
+  },
+  {
+   "club": "Farum",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "Glostrup",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "Hammel",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "Ikast",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "Skovlunde",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "Svaneke",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "Bjergby-Mygdal",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Efterskolen Play",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Gadbjerg",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Gistrup LKB",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Hjørring",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Kjellerup",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Klarup Badminton",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Lindholm",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Sverige",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Vejle Idrætsefterskole",
+   "gold": 1,
+   "silver": 0,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Græsted",
+   "gold": 0,
+   "silver": 5,
+   "bronze": 3,
+   "total": 8
+  },
+  {
+   "club": "Virum",
+   "gold": 0,
+   "silver": 5,
+   "bronze": 1,
+   "total": 6
+  },
+  {
+   "club": "NBK Amager",
+   "gold": 0,
+   "silver": 5,
+   "bronze": 0,
+   "total": 5
+  },
+  {
+   "club": "Vedersø Idrætsefterskole",
+   "gold": 0,
+   "silver": 3,
+   "bronze": 4,
+   "total": 7
+  },
+  {
+   "club": "Svenstrup",
+   "gold": 0,
+   "silver": 3,
+   "bronze": 1,
+   "total": 4
+  },
+  {
+   "club": "Riis Tebstrup",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 2,
+   "total": 4
+  },
+  {
+   "club": "Aars",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 1,
+   "total": 3
+  },
+  {
+   "club": "Brønderslev",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 1,
+   "total": 3
+  },
+  {
+   "club": "Gladsaxe Søborg",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 1,
+   "total": 3
+  },
+  {
+   "club": "Fjerritslev",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Haarby Efterskole",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Hvidovre",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Otterup",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Stilling",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Tønder",
+   "gold": 0,
+   "silver": 2,
+   "bronze": 0,
+   "total": 2
+  },
+  {
+   "club": "Hover IF",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 2,
+   "total": 3
+  },
+  {
+   "club": "Aabenraa",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "Frederiksberg",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "Hobro",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "Køge",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 1,
+   "total": 2
+  },
+  {
+   "club": "BNB Nibe",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Bolbro",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Bov",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Fjordager",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Grindsted BK",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Grønsund",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Gørlev",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Herlev/Hjorten",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Hjallerup",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Lundtofte",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Nykøbing F",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Ringsted",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Rødovre",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Skibby",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Skødstrup",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Stensballe",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Tst, Tilst",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Melby",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 3,
+   "total": 3
+  },
+  {
+   "club": "Frederikssund",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 2,
+   "total": 2
+  },
+  {
+   "club": "Lystrup",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 2,
+   "total": 2
+  },
+  {
+   "club": "Varde",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 2,
+   "total": 2
+  },
+  {
+   "club": "abc Aalborg",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 2,
+   "total": 2
+  },
+  {
+   "club": "Egtved IF",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Gørlev Idrætsefterskole",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Hadsten BK",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Holstebro",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Horn/Fårvang",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Jarl Arden",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Kullerup/Refsvindinge",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Nivå-Kokkedal",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Skælskør",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Stavtrup",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Sundeved Efterskole",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Thyregod",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Vejen",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Voerladegård IF",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "ØBG Silkeborg",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  },
+  {
+   "club": "Øster Nykirke",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 1,
+   "total": 1
+  }
+ ]
+}
