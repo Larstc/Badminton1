@@ -4,10 +4,17 @@
  "clubs": [
   {
    "club": "Hadsund",
-   "gold": 22,
+   "gold": 20,
    "silver": 15,
-   "bronze": 12,
+   "bronze": 14,
    "total": 49
+  },
+  {
+   "club": "Rise",
+   "gold": 11,
+   "silver": 4,
+   "bronze": 3,
+   "total": 18
   },
   {
    "club": "Ry",
@@ -38,11 +45,11 @@
    "total": 18
   },
   {
-   "club": "Viby J",
+   "club": "Badminton Esbjerg",
    "gold": 8,
    "silver": 6,
-   "bronze": 5,
-   "total": 19
+   "bronze": 0,
+   "total": 14
   },
   {
    "club": "Valby BC",
@@ -59,11 +66,18 @@
    "total": 15
   },
   {
-   "club": "Badminton Esbjerg",
+   "club": "Viby J",
    "gold": 7,
-   "silver": 6,
+   "silver": 7,
+   "bronze": 5,
+   "total": 19
+  },
+  {
+   "club": "Vinding SF",
+   "gold": 7,
+   "silver": 5,
    "bronze": 0,
-   "total": 13
+   "total": 12
   },
   {
    "club": "Dragør",
@@ -94,21 +108,7 @@
    "total": 11
   },
   {
-   "club": "Vinding SF",
-   "gold": 6,
-   "silver": 4,
-   "bronze": 0,
-   "total": 10
-  },
-  {
    "club": "Blans Sundeved",
-   "gold": 6,
-   "silver": 1,
-   "bronze": 0,
-   "total": 7
-  },
-  {
-   "club": "Vejgaard",
    "gold": 6,
    "silver": 1,
    "bronze": 0,
@@ -122,13 +122,6 @@
    "total": 9
   },
   {
-   "club": "Gug",
-   "gold": 5,
-   "silver": 3,
-   "bronze": 0,
-   "total": 8
-  },
-  {
    "club": "Næsby",
    "gold": 5,
    "silver": 1,
@@ -136,11 +129,25 @@
    "total": 8
   },
   {
+   "club": "Vejgaard",
+   "gold": 5,
+   "silver": 1,
+   "bronze": 1,
+   "total": 7
+  },
+  {
    "club": "Holte",
    "gold": 5,
    "silver": 0,
    "bronze": 3,
    "total": 8
+  },
+  {
+   "club": "Dybbøl",
+   "gold": 4,
+   "silver": 11,
+   "bronze": 7,
+   "total": 22
   },
   {
    "club": "Hillerød",
@@ -171,13 +178,6 @@
    "total": 7
   },
   {
-   "club": "Øster Hurup",
-   "gold": 4,
-   "silver": 1,
-   "bronze": 0,
-   "total": 5
-  },
-  {
    "club": "KBK Kbh.",
    "gold": 4,
    "silver": 0,
@@ -199,6 +199,20 @@
    "total": 10
   },
   {
+   "club": "Gug",
+   "gold": 3,
+   "silver": 6,
+   "bronze": 0,
+   "total": 9
+  },
+  {
+   "club": "Haderslev",
+   "gold": 3,
+   "silver": 5,
+   "bronze": 3,
+   "total": 11
+  },
+  {
    "club": "Skovshoved",
    "gold": 3,
    "silver": 5,
@@ -206,11 +220,11 @@
    "total": 8
   },
   {
-   "club": "Haderslev",
+   "club": "Ulkebøl",
    "gold": 3,
    "silver": 4,
-   "bronze": 3,
-   "total": 10
+   "bronze": 2,
+   "total": 9
   },
   {
    "club": "Sønderup-S. Frem",
@@ -248,13 +262,6 @@
    "total": 6
   },
   {
-   "club": "Rosendal",
-   "gold": 3,
-   "silver": 1,
-   "bronze": 2,
-   "total": 6
-  },
-  {
    "club": "Skive-Resen",
    "gold": 3,
    "silver": 1,
@@ -276,11 +283,11 @@
    "total": 4
   },
   {
-   "club": "Rise",
+   "club": "Øster Hurup",
    "gold": 3,
-   "silver": 0,
-   "bronze": 2,
-   "total": 5
+   "silver": 1,
+   "bronze": 0,
+   "total": 4
   },
   {
    "club": "Støvring",
@@ -295,13 +302,6 @@
    "silver": 0,
    "bronze": 2,
    "total": 5
-  },
-  {
-   "club": "Dybbøl",
-   "gold": 2,
-   "silver": 7,
-   "bronze": 6,
-   "total": 15
   },
   {
    "club": "Badminton Roskilde",
@@ -332,18 +332,18 @@
    "total": 9
   },
   {
-   "club": "Ulkebøl",
-   "gold": 2,
-   "silver": 4,
-   "bronze": 2,
-   "total": 8
-  },
-  {
    "club": "Solrød Strand",
    "gold": 2,
    "silver": 4,
    "bronze": 1,
    "total": 7
+  },
+  {
+   "club": "Graasten",
+   "gold": 2,
+   "silver": 3,
+   "bronze": 1,
+   "total": 6
   },
   {
    "club": "Nr. Broby",
@@ -367,11 +367,11 @@
    "total": 6
   },
   {
-   "club": "",
+   "club": "Bov",
    "gold": 2,
    "silver": 2,
-   "bronze": 0,
-   "total": 4
+   "bronze": 1,
+   "total": 5
   },
   {
    "club": "Hørning IF",
@@ -407,13 +407,6 @@
    "silver": 1,
    "bronze": 2,
    "total": 5
-  },
-  {
-   "club": "Graasten",
-   "gold": 2,
-   "silver": 1,
-   "bronze": 1,
-   "total": 4
   },
   {
    "club": "Mou",
@@ -479,13 +472,6 @@
    "total": 2
   },
   {
-   "club": "St. Restrup",
-   "gold": 2,
-   "silver": 0,
-   "bronze": 0,
-   "total": 2
-  },
-  {
    "club": "Ølstykke",
    "gold": 2,
    "silver": 0,
@@ -542,6 +528,13 @@
    "total": 9
   },
   {
+   "club": "Augustenborg",
+   "gold": 1,
+   "silver": 3,
+   "bronze": 4,
+   "total": 8
+  },
+  {
    "club": "Aalborg Triton",
    "gold": 1,
    "silver": 3,
@@ -582,13 +575,6 @@
    "silver": 1,
    "bronze": 1,
    "total": 3
-  },
-  {
-   "club": "Augustenborg",
-   "gold": 1,
-   "silver": 1,
-   "bronze": 0,
-   "total": 2
   },
   {
    "club": "Gudum Nissum IF",
@@ -790,8 +776,8 @@
    "club": "Riis Tebstrup",
    "gold": 0,
    "silver": 2,
-   "bronze": 2,
-   "total": 4
+   "bronze": 3,
+   "total": 5
   },
   {
    "club": "Aars",
@@ -864,6 +850,13 @@
    "total": 3
   },
   {
+   "club": "Rosendal",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 2,
+   "total": 3
+  },
+  {
    "club": "Aabenraa",
    "gold": 0,
    "silver": 1,
@@ -900,13 +893,6 @@
   },
   {
    "club": "Bolbro",
-   "gold": 0,
-   "silver": 1,
-   "bronze": 0,
-   "total": 1
-  },
-  {
-   "club": "Bov",
    "gold": 0,
    "silver": 1,
    "bronze": 0,
@@ -956,6 +942,13 @@
   },
   {
    "club": "Lundtofte",
+   "gold": 0,
+   "silver": 1,
+   "bronze": 0,
+   "total": 1
+  },
+  {
+   "club": "Lysabild/Tandslet",
    "gold": 0,
    "silver": 1,
    "bronze": 0,
@@ -1026,6 +1019,13 @@
   },
   {
    "club": "Lystrup",
+   "gold": 0,
+   "silver": 0,
+   "bronze": 2,
+   "total": 2
+  },
+  {
+   "club": "Tyskland",
    "gold": 0,
    "silver": 0,
    "bronze": 2,
@@ -1131,13 +1131,6 @@
   },
   {
    "club": "Vejen",
-   "gold": 0,
-   "silver": 0,
-   "bronze": 1,
-   "total": 1
-  },
-  {
-   "club": "Voerladegård IF",
    "gold": 0,
    "silver": 0,
    "bronze": 1,
